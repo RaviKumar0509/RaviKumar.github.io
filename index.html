@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P V N Ravi Kumar — Full Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0b0e13;
+    --bg-raised: #11151c;
+    --line: #232a35;
+    --text: #e7eaee;
+    --text-dim: #8b94a3;
+    --accent: #4ade80;
+    --accent-dim: #224a33;
+    --violet: #9d8cff;
+    --amber: #f0b860;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{ background:var(--accent-dim); color:var(--accent); }
+  a{color:inherit; text-decoration:none;}
+  .mono{ font-family:'JetBrains Mono', monospace; }
+
+  .wrap{ max-width:920px; margin:0 auto; padding:0 24px; }
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter: blur(10px);
+    background: rgba(11,14,19,0.85);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:60px; }
+  .nav-logo{ font-family:'JetBrains Mono', monospace; font-weight:700; font-size:14px; color:var(--accent); }
+  .nav-links{ display:flex; gap:28px; font-family:'JetBrains Mono', monospace; font-size:13px; color:var(--text-dim); }
+  .nav-links a:hover{ color:var(--text); }
+  .nav-links span{ color:var(--accent); }
+
+  /* HERO */
+  .hero{ padding:90px 0 60px; }
+  .terminal{
+    background:var(--bg-raised);
+    border:1px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow: 0 20px 60px -20px rgba(0,0,0,0.6);
+  }
+  .term-bar{
+    display:flex; align-items:center; gap:8px;
+    padding:11px 14px;
+    border-bottom:1px solid var(--line);
+    background: #0d1117;
+  }
+  .dot{ width:11px; height:11px; border-radius:50%; }
+  .dot.r{ background:#ff5f56; } .dot.y{ background:#ffbd2e; } .dot.g{ background:#27c93f; }
+  .term-title{ margin-left:8px; font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--text-dim); }
+  .term-body{ padding:24px 22px 28px; font-family:'JetBrains Mono', monospace; font-size:14px; }
+  .term-line{ display:flex; gap:8px; margin-bottom:6px; }
+  .prompt{ color:var(--accent); white-space:nowrap; }
+  .cmd{ color:var(--text); }
+  .out{ color:var(--text-dim); margin:2px 0 14px 0; padding-left:0; }
+  .cursor{ display:inline-block; width:8px; height:16px; background:var(--accent); animation: blink 1s steps(1) infinite; vertical-align:middle; }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  .hero-name{ font-size:42px; font-weight:800; margin-top:36px; letter-spacing:-0.01em; }
+  .hero-role{ color:var(--accent); font-family:'JetBrains Mono', monospace; font-size:15px; margin-top:8px; }
+  .hero-sum{ color:var(--text-dim); max-width:640px; margin-top:18px; font-size:15.5px; }
+  .hero-meta{ display:flex; flex-wrap:wrap; gap:18px; margin-top:22px; font-family:'JetBrains Mono', monospace; font-size:13px; color:var(--text-dim); }
+  .hero-meta a:hover{ color:var(--accent); }
+  .hero-cta{ display:flex; gap:12px; margin-top:28px; }
+  .btn{
+    font-family:'JetBrains Mono', monospace; font-size:13px; padding:11px 20px;
+    border-radius:6px; border:1px solid var(--line); transition: all .15s ease;
+  }
+  .btn-primary{ background:var(--accent); color:#06140c; border-color:var(--accent); font-weight:700;}
+  .btn-primary:hover{ filter:brightness(1.08); }
+  .btn-ghost:hover{ border-color:var(--accent); color:var(--accent); }
+
+  /* SECTION HEADERS */
+  section{ padding:64px 0; border-top:1px solid var(--line); }
+  .sec-label{
+    font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--accent);
+    text-transform:uppercase; letter-spacing:0.12em; margin-bottom:6px;
+  }
+  .sec-title{ font-size:26px; font-weight:700; margin-bottom:30px; }
+
+  /* STACK GRID */
+  .stack-grid{ display:grid; grid-template-columns: repeat(2, 1fr); gap:14px; }
+  .stack-card{
+    background:var(--bg-raised); border:1px solid var(--line); border-radius:8px; padding:18px 20px;
+  }
+  .stack-card h4{
+    font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--violet);
+    text-transform:uppercase; letter-spacing:0.08em; margin-bottom:10px;
+  }
+  .tag-row{ display:flex; flex-wrap:wrap; gap:7px; }
+  .tag{
+    font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--text-dim);
+    background:#161b22; border:1px solid var(--line); padding:4px 9px; border-radius:5px;
+  }
+
+  /* EXPERIENCE LOG */
+  .log-entry{ display:grid; grid-template-columns: 130px 1fr; gap:20px; padding:22px 0; border-bottom:1px solid var(--line); }
+  .log-entry:last-child{ border-bottom:none; }
+  .log-date{ font-family:'JetBrains Mono', monospace; font-size:12.5px; color:var(--text-dim); padding-top:3px; }
+  .log-date .status{ display:inline-block; margin-top:8px; font-size:11px; color:var(--accent); border:1px solid var(--accent-dim); padding:2px 7px; border-radius:4px; }
+  .log-role{ font-weight:700; font-size:16px; }
+  .log-co{ color:var(--accent); font-family:'JetBrains Mono', monospace; font-size:13px; margin-bottom:10px; }
+  .log-entry ul{ list-style:none; color:var(--text-dim); font-size:14.5px; }
+  .log-entry li{ position:relative; padding-left:18px; margin-bottom:8px; }
+  .log-entry li::before{ content:"›"; position:absolute; left:0; color:var(--violet); font-family:'JetBrains Mono', monospace; }
+
+  /* METRICS */
+  .metrics{ display:grid; grid-template-columns: repeat(4,1fr); gap:14px; }
+  .metric{ background:var(--bg-raised); border:1px solid var(--line); border-radius:8px; padding:20px 16px; text-align:center; }
+  .metric b{ display:block; font-size:26px; color:var(--accent); font-family:'JetBrains Mono', monospace; }
+  .metric span{ font-size:12px; color:var(--text-dim); }
+
+  /* PROJECTS */
+  .proj-card{
+    background:var(--bg-raised); border:1px solid var(--line); border-radius:8px;
+    padding:22px; margin-bottom:16px;
+  }
+  .proj-head{ display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+  .proj-head h4{ font-size:16px; }
+  .proj-head .mono{ font-size:12px; color:var(--text-dim); }
+  .proj-card p{ color:var(--text-dim); font-size:14.5px; margin-bottom:12px; }
+
+  /* CONTACT */
+  .contact-box{
+    background:var(--bg-raised); border:1px solid var(--line); border-radius:10px;
+    padding:38px; text-align:center;
+  }
+  .contact-box h3{ font-size:24px; margin-bottom:10px; }
+  .contact-box p{ color:var(--text-dim); margin-bottom:24px; }
+  .contact-links{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+
+  footer{ text-align:center; padding:30px 0; color:var(--text-dim); font-family:'JetBrains Mono', monospace; font-size:12px; border-top:1px solid var(--line); }
+
+  @media (max-width: 680px){
+    .stack-grid, .metrics{ grid-template-columns:1fr 1fr; }
+    .log-entry{ grid-template-columns:1fr; gap:6px; }
+    .nav-links{ display:none; }
+    .hero-name{ font-size:32px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-logo">~/ravikumar</div>
+    <div class="nav-links">
+      <a href="#stack">skills</a>
+      <a href="#experience">experience</a>
+      <a href="#projects">projects</a>
+      <a href="#contact">contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="terminal">
+      <div class="term-bar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="term-title">ravi@portfolio: ~</span>
+      </div>
+      <div class="term-body">
+        <div class="term-line"><span class="prompt">$</span><span class="cmd">whoami</span></div>
+        <div class="out">full_stack_developer — MERN · Node.js · React.js · TypeScript · Redis · Socket.io</div>
+        <div class="term-line"><span class="prompt">$</span><span class="cmd">cat status.txt</span></div>
+        <div class="out">2+ years shipping production APIs · 25% faster response times · 0 security incidents</div>
+        <div class="term-line"><span class="prompt">$</span><span class="cmd">_<span class="cursor"></span></span></div>
+      </div>
+    </div>
+
+    <h1 class="hero-name">P V N Ravi Kumar</h1>
+    <div class="hero-role">Full Stack Developer · MERN Stack · System Design · AI Integrations</div>
+    <p class="hero-sum">
+      I build production-grade backend systems and the APIs that power them — JWT auth with refresh
+      token rotation, Redis caching, RBAC, real-time features with Socket.io, and background job
+      pipelines with BullMQ. Currently shipping enterprise platforms in telecom and urban management.
+    </p>
+    <div class="hero-meta">
+      <span>📍 Vijayawada, India</span>
+      <a href="mailto:ravikumar37439@gmail.com">✉ ravikumar37439@gmail.com</a>
+      <a href="tel:+919347031527">☎ +91 9347031527</a>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="https://github.com/RaviKumar0509" target="_blank">View GitHub →</a>
+      <a class="btn btn-ghost" href="https://linkedin.com/in/pathi-veera-naga-ravi-kumar" target="_blank">Connect on LinkedIn</a>
+    </div>
+  </div>
+</header>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="sec-label">// 01</div>
+    <div class="sec-title">Technical Stack</div>
+    <div class="stack-grid">
+      <div class="stack-card">
+        <h4>Frontend</h4>
+        <div class="tag-row">
+          <span class="tag">React.js</span><span class="tag">Next.js</span><span class="tag">Redux Toolkit</span>
+          <span class="tag">React Query</span><span class="tag">TypeScript</span><span class="tag">Tailwind CSS</span>
+          <span class="tag">ShadCN UI</span>
+        </div>
+      </div>
+      <div class="stack-card">
+        <h4>Backend</h4>
+        <div class="tag-row">
+          <span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">REST APIs</span>
+          <span class="tag">GraphQL</span><span class="tag">JWT Auth</span><span class="tag">RBAC</span>
+          <span class="tag">Socket.io</span><span class="tag">BullMQ</span>
+        </div>
+      </div>
+      <div class="stack-card">
+        <h4>Data &amp; Caching</h4>
+        <div class="tag-row">
+          <span class="tag">MongoDB</span><span class="tag">Mongoose</span><span class="tag">PostgreSQL</span>
+          <span class="tag">Oracle</span><span class="tag">Redis</span><span class="tag">Aggregation Pipelines</span>
+        </div>
+      </div>
+      <div class="stack-card">
+        <h4>Security &amp; Infra</h4>
+        <div class="tag-row">
+          <span class="tag">Helmet.js</span><span class="tag">CORS</span><span class="tag">bcrypt</span>
+          <span class="tag">Rate Limiting</span><span class="tag">Docker</span><span class="tag">PM2</span>
+          <span class="tag">CI-ready</span>
+        </div>
+      </div>
+      <div class="stack-card">
+        <h4>AI Integrations</h4>
+        <div class="tag-row">
+          <span class="tag">OpenAI API</span><span class="tag">Azure OpenAI</span><span class="tag">RAG</span>
+          <span class="tag">Vector DBs</span><span class="tag">MCP</span><span class="tag">GitHub Copilot</span>
+        </div>
+      </div>
+      <div class="stack-card">
+        <h4>Testing &amp; Tools</h4>
+        <div class="tag-row">
+          <span class="tag">Jest</span><span class="tag">Postman</span><span class="tag">ESLint</span>
+          <span class="tag">Git</span><span class="tag">VS Code</span><span class="tag">Nodemon</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-label">// 02</div>
+    <div class="sec-title">Experience</div>
+
+    <div class="log-entry">
+      <div class="log-date">Jun 2024 — Present<br><span class="status">current</span></div>
+      <div>
+        <div class="log-role">Full Stack Developer</div>
+        <div class="log-co">Jhaishna Technologies</div>
+        <ul>
+          <li>Architected scalable MERN applications serving Admin, Supervisor, Field Agent, and Customer roles in production.</li>
+          <li>Built 15+ production REST APIs, cutting average response time by 25% via MongoDB indexing and Redis caching.</li>
+          <li>Shipped JWT auth with refresh token rotation and HTTP-only cookies, removing token-theft vulnerabilities.</li>
+          <li>Hardened all endpoints with rate limiting and Helmet.js — zero security incidents in production.</li>
+          <li>Enforced Controller-Service-Repository architecture, reducing feature deployment time by 20%.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="log-entry">
+      <div class="log-date">2024 — Present</div>
+      <div>
+        <div class="log-role">MERN Developer — Urban Management Platform</div>
+        <div class="log-co">Jhaishna Technologies</div>
+        <ul>
+          <li>Led development of a booking, ticketing, and workflow-tracking platform end to end.</li>
+          <li>Implemented granular RBAC across 30+ route-level endpoints with custom Express middleware.</li>
+          <li>Used React Query for server-state management, eliminating Redux boilerplate for async data.</li>
+          <li>Built Socket.io real-time notifications and live presence tracking on the operations dashboard.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="log-entry">
+      <div class="log-date">2024</div>
+      <div>
+        <div class="log-role">Full Stack Developer — Telecom Platform</div>
+        <div class="log-co">Jhaishna Technologies</div>
+        <ul>
+          <li>Built subscriber and billing management modules handling complex Oracle DB workflows.</li>
+          <li>Integrated payment gateway APIs with webhook verification for subscription billing.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="metrics">
+  <div class="wrap">
+    <div class="sec-label">// 03</div>
+    <div class="sec-title">Impact in Numbers</div>
+    <div class="metrics">
+      <div class="metric"><b>25%</b><span>faster API response time</span></div>
+      <div class="metric"><b>20%</b><span>faster feature deployment</span></div>
+      <div class="metric"><b>15+</b><span>production REST APIs shipped</span></div>
+      <div class="metric"><b>30+</b><span>RBAC-protected endpoints</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-label">// 04</div>
+    <div class="sec-title">Featured Work</div>
+
+    <div class="proj-card">
+      <div class="proj-head">
+        <h4>Urban Management Platform</h4>
+        <span class="mono">MERN · Redis · Socket.io</span>
+      </div>
+      <p>Service and maintenance management system with booking, ticketing, and admin reporting modules across four user roles, with real-time notifications and S3-backed file uploads.</p>
+      <div class="tag-row">
+        <span class="tag">RBAC</span><span class="tag">React Query</span><span class="tag">AWS S3</span><span class="tag">Redis Pub/Sub</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-head">
+        <h4>Telecom Subscriber &amp; Billing Platform</h4>
+        <span class="mono">Node.js · Oracle · Payments</span>
+      </div>
+      <p>Subscriber management and billing system handling complex Oracle queries, payment gateway integration, and webhook-verified transaction state.</p>
+      <div class="tag-row">
+        <span class="tag">Oracle DB</span><span class="tag">Webhooks</span><span class="tag">Billing Logic</span>
+      </div>
+    </div>
+
+    <p style="color:var(--text-dim); font-size:14px; margin-top:16px;">
+      More project write-ups and live demos coming soon — check
+      <a href="https://github.com/RaviKumar0509" target="_blank" style="color:var(--accent);">github.com/RaviKumar0509</a> for active repos.
+    </p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <h3>Let's build something solid.</h3>
+      <p>Open to full-stack and backend-focused roles — happy to talk architecture, systems, or just code.</p>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:ravikumar37439@gmail.com">Email me</a>
+        <a class="btn btn-ghost" href="https://github.com/RaviKumar0509" target="_blank">GitHub</a>
+        <a class="btn btn-ghost" href="https://linkedin.com/in/pathi-veera-naga-ravi-kumar" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  built by ravi · last updated 2026
+</footer>
+
+</body>
+</html>
